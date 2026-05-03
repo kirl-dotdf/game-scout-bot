@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: game-scout-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false          # вводится вручную в Render Dashboard
+      - key: WEBHOOK_HOST
+        sync: false          # вводится вручную (ваш URL от Render)
+      - key: WEBHOOK_PATH
+        value: /webhook
+      - key: WEBHOOK_SECRET
+        generateValue: true  # Render сгенерирует автоматически
